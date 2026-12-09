@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Franco's Marble | Turnkey Construction &amp; Remodeling</title>
+<meta name="description" content="Franco's Marble is a turnkey general contractor handling construction and remodeling projects from start to finish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#171717;
+    --bg-deep:#121212;
+    --text:#f6f3f3;
+    --text-soft:rgba(247,242,242,.86);
+    --muted:#9c9999;
+    --faint:rgba(251,248,248,.42);
+    --line:rgba(255,255,255,.12);
+    --display:"Montserrat","Futura","Century Gothic",sans-serif;
+    --body:"Inter","Helvetica Neue",Arial,sans-serif;
+    --header-h:84px;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{
+    margin:0;background:var(--bg);color:var(--text-soft);
+    font-family:var(--body);font-weight:300;font-size:16px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  section[id]{scroll-margin-top:calc(var(--header-h) + 8px)}
+
+  /* ---------- Header ---------- */
+  .header{
+    position:fixed;top:0;left:0;right:0;z-index:70;height:var(--header-h);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 20px;padding-top:env(safe-area-inset-top);
+    transition:background-color .5s var(--ease),backdrop-filter .5s var(--ease);
+  }
+  .header.scrolled{background:rgba(18,18,18,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .wordmark{
+    font-family:var(--display);font-weight:500;font-size:15px;line-height:1.35;
+    letter-spacing:3px;text-transform:uppercase;color:#fff;
+  }
+  .wordmark span{display:block}
+  .burger{
+    position:relative;z-index:70;width:44px;height:44px;margin-right:-10px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  }
+  .burger i{
+    display:block;width:26px;height:1.5px;background:#fff;border-radius:2px;
+    transition:transform .55s var(--ease),opacity .35s ease;
+  }
+  .burger[aria-expanded="true"] i:nth-child(1){transform:translateY(4.25px) rotate(45deg)}
+  .burger[aria-expanded="true"] i:nth-child(2){transform:translateY(-4.25px) rotate(-45deg)}
+
+  /* ---------- Menu overlay ---------- */
+  .menu{
+    position:fixed;inset:0;z-index:60;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(18,18,18,.72);
+    -webkit-backdrop-filter:blur(22px) saturate(120%);backdrop-filter:blur(22px) saturate(120%);
+    opacity:0;visibility:hidden;
+    transition:opacity .6s var(--ease),visibility 0s linear .6s;
+  }
+  .menu.open{opacity:1;visibility:visible;transition:opacity .6s var(--ease),visibility 0s}
+  .menu ul{list-style:none;margin:0;padding:0;text-align:center}
+  .menu li{
+    opacity:0;transform:translateY(18px);
+    transition:opacity .7s var(--ease),transform .7s var(--ease);
+  }
+  .menu.open li{opacity:1;transform:none}
+  .menu.open li:nth-child(1){transition-delay:.10s}
+  .menu.open li:nth-child(2){transition-delay:.16s}
+  .menu.open li:nth-child(3){transition-delay:.22s}
+  .menu.open li:nth-child(4){transition-delay:.28s}
+  .menu.open li:nth-child(5){transition-delay:.34s}
+  .menu a{
+    display:inline-block;padding:14px 20px;
+    font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:5px;text-transform:uppercase;color:#fff;
+  }
+  .menu-foot{
+    position:absolute;bottom:calc(40px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;
+    font-family:var(--display);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);
+    opacity:0;transition:opacity .7s var(--ease) .4s;
+  }
+  .menu.open .menu-foot{opacity:1}
+  body.menu-open{overflow:hidden}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;height:72svh;min-height:480px;max-height:760px;overflow:hidden;
+    background:#222 url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=75") center 55%/cover no-repeat;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(0,0,0,.32) 84%,rgba(23,23,23,.62) 100%),
+      linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.18) 35%,rgba(0,0,0,.22) 70%,rgba(23,23,23,.35) 100%);
+  }
+  .hero-label{
+    position:absolute;z-index:2;left:0;right:0;bottom:9%;
+    margin:0;text-align:center;
+    font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:7px;text-transform:uppercase;
+    color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6),0 2px 10px rgba(0,0,0,.45);
+  }
+
+  /* ---------- Intro / About ---------- */
+  .intro{padding:64px 22px 72px;text-align:center}
+  .intro h1{
+    margin:0 auto;max-width:900px;
+    font-family:var(--display);font-weight:300;font-size:30px;line-height:1.25;letter-spacing:.2px;color:var(--text);
+  }
+  .about{margin:52px auto 0;max-width:760px;text-align:left}
+  .eyebrow{
+    margin:0 0 22px;text-align:center;
+    font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:5px;text-transform:uppercase;color:var(--muted);
+  }
+  .about p{margin:0 0 18px;font-style:italic;font-weight:300;font-size:16px;line-height:1.7;letter-spacing:.3px;color:var(--text-soft)}
+  .about p:last-child{margin-bottom:0}
+
+  .cta-row{margin-top:48px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .cta-row .btn{flex:0 0 250px;max-width:100%;padding:0 14px;white-space:nowrap}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;min-width:180px;height:50px;padding:0 26px;
+    font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:3px;text-transform:uppercase;
+    border:1px solid rgba(255,255,255,.55);color:#fff;
+    transition:background-color .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease);
+  }
+  .btn-solid{background:#fff;color:#171717;border-color:#fff}
+  .btn:active{opacity:.85}
+  @media (hover:hover){
+    .btn:hover{background:#fff;color:#171717;border-color:#fff}
+    .btn-solid:hover{background:transparent;color:#fff}
+  }
+
+  /* ---------- Services ---------- */
+  .services{padding:40px 22px 84px}
+  .services .eyebrow{margin-bottom:34px}
+  .svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);max-width:1040px;margin:0 auto}
+  .svc{padding:26px 14px 26px 0;border-bottom:1px solid var(--line)}
+  .svc:nth-child(even){padding-left:16px;padding-right:0;border-left:1px solid var(--line)}
+  .svc h3{
+    margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:14px;line-height:1.4;letter-spacing:2px;text-transform:uppercase;color:#fff;
+  }
+  .svc p{margin:0;font-size:14px;line-height:1.55;font-weight:300;color:var(--muted)}
+
+  /* ---------- Portfolio ---------- */
+  .portfolio{padding:20px 22px 90px}
+  .portfolio .eyebrow{margin-bottom:14px}
+  .section-note{margin:0 auto 36px;max-width:560px;text-align:center;font-style:italic;font-weight:300;color:var(--muted);font-size:15px}
+  .pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px;max-width:1200px;margin:0 auto}
+  .pf-item figure{margin:0}
+  .pf-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:#222}
+  .pf-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+  @media (hover:hover){.pf-item:hover .pf-img img{transform:scale(1.04)}}
+  .pf-item figcaption{
+    margin-top:12px;text-align:center;
+    font-family:var(--display);font-weight:400;font-size:11.5px;line-height:1.5;letter-spacing:2.2px;text-transform:uppercase;color:var(--text-soft);
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{padding:70px 22px 90px;background:var(--bg-deep);border-top:1px solid rgba(255,255,255,.05)}
+  .contact-inner{max-width:1120px;margin:0 auto;display:grid;gap:48px}
+  .contact-left .eyebrow{text-align:left;margin-bottom:26px}
+  .invite{margin:0 0 34px;font-style:italic;font-weight:300;font-size:16px;line-height:1.7;letter-spacing:.3px;color:var(--text-soft);max-width:420px}
+  .contact-lines{list-style:none;margin:0;padding:0}
+  .contact-lines li{
+    font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-soft);
+    padding:6px 0;
+  }
+  .contact-lines li{display:grid;grid-template-columns:142px 1fr;column-gap:10px;align-items:baseline}
+  .contact-lines .k{color:var(--muted)}
+  .contact-lines li > :last-child{min-width:0;overflow-wrap:anywhere}
+  @media (max-width:699px){
+    .contact-lines li{grid-template-columns:minmax(0,1fr);row-gap:1px;padding:9px 0}
+    .contact-lines li > :last-child{letter-spacing:2px}
+  }
+  .contact-lines a{border-bottom:1px solid transparent;transition:border-color .3s}
+  @media (hover:hover){.contact-lines a:hover{border-color:rgba(255,255,255,.5)}}
+
+  form{margin:0}
+  .group-label,.field label{
+    display:block;font-style:italic;font-weight:300;font-size:15px;color:var(--text-soft);margin:0 0 4px;letter-spacing:.3px;
+  }
+  .req{font-size:12px;color:var(--muted)}
+  .opt{font-size:12px;color:var(--muted)}
+  .name-row{display:grid;grid-template-columns:1fr;gap:22px}
+  .field{margin-top:24px}
+  .name-row .field{margin-top:0}
+  .sub-label{display:block;font-style:italic;font-weight:300;font-size:13px;color:var(--text-soft);margin:0 0 6px}
+  input[type=text],input[type=email],input[type=tel],textarea{
+    width:100%;display:block;background:#fff;color:#171717;border:1px solid #fff;border-radius:0;
+    font-family:var(--body);font-weight:400;font-size:16px;padding:0 14px;height:52px;outline:none;
+    transition:box-shadow .3s var(--ease);
+    -webkit-appearance:none;appearance:none;
+  }
+  textarea{height:150px;padding:12px 14px;resize:vertical;line-height:1.5}
+  input:focus,textarea:focus{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .submit-row{margin-top:40px;text-align:center}
+  .submit{
+    min-width:190px;height:54px;padding:0 34px;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.14);color:#fff;
+    font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:4px;text-transform:uppercase;
+    transition:background-color .4s var(--ease),border-color .4s var(--ease);
+  }
+  @media (hover:hover){.submit:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.35)}}
+  .form-status{min-height:22px;margin:16px 0 0;text-align:center;font-style:italic;font-size:14px;color:var(--muted)}
+  .form-status.error{color:#e3b3a8}
+  .form-status.success{font-size:18px;line-height:1.6;color:var(--text);margin:0;padding:34px 0 10px;animation:fadeUp .9s var(--ease) both}
+  form.sent .group-label,form.sent .field,form.sent .submit-row,form.sent .hp{display:none}
+  .submit:disabled{opacity:.6;cursor:default}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* ---------- Footer ---------- */
+  .footer{padding:56px 22px calc(44px + env(safe-area-inset-bottom));text-align:center;background:var(--bg)}
+  .backtop{
+    display:inline-block;margin-bottom:34px;
+    font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#fff;
+  }
+  .footer p{margin:0;font-style:italic;font-weight:300;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint);line-height:2}
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+
+  /* ---------- Tablet / Desktop ---------- */
+  @media (min-width:700px){
+    :root{--header-h:104px}
+    .header{padding:0 32px}
+    .wordmark{font-size:20px;line-height:1.4}
+    .hero{height:78vh;max-height:none}
+    .hero-label{font-size:30px;letter-spacing:9px;bottom:7%}
+    .intro{padding:90px 40px 100px}
+    .intro h1{font-size:42px}
+    .about{margin-top:64px}
+    .services{padding:40px 40px 110px}
+    .svc-grid{grid-template-columns:repeat(4,1fr)}
+    .svc{padding:30px 20px}
+    .svc:nth-child(even){border-left:0}
+    .svc + .svc{border-left:1px solid var(--line)}
+    .svc:nth-child(4n+1){border-left:0}
+    .portfolio{padding:20px 40px 120px}
+    .pf-grid{grid-template-columns:repeat(3,1fr);gap:40px 22px}
+    .pf-item figcaption{font-size:13px}
+    .contact{padding:110px 40px}
+    .contact-inner{grid-template-columns:5fr 6fr;gap:70px;align-items:start}
+    .name-row{grid-template-columns:1fr 1fr;gap:20px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important}
+    .reveal,.menu li{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body id="home">
+
+  <!-- Header: wordmark + hamburger (no traditional nav bar) -->
+  <header class="header" id="header">
+    <a class="wordmark" href="#home" aria-label="Franco's Marble, back to top">
+      <span>Franco's</span>
+      <span>Marble</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <i></i><i></i>
+    </button>
+  </header>
+
+  <!-- Full-screen menu overlay -->
+  <nav class="menu" id="menu" aria-label="Main menu" aria-hidden="true">
+    <ul>
+      <li><a href="#home" data-menu-link>Home</a></li>
+      <li><a href="#about" data-menu-link>About</a></li>
+      <li><a href="#services" data-menu-link>Services</a></li>
+      <li><a href="#portfolio" data-menu-link>Portfolio</a></li>
+      <li><a href="#contact" data-menu-link>Contact</a></li>
+    </ul>
+    <div class="menu-foot">Turnkey Construction &amp; Remodeling</div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero" role="img" aria-label="Modern home exterior at dusk">
+    <p class="hero-label">Welcome</p>
+  </div>
+
+  <main>
+    <!-- Intro headline + About (About lives on the main page) -->
+    <section class="intro" id="about">
+      <h1 class="reveal">Turnkey Construction &amp; Remodeling, Start to Finish</h1>
+      <div class="about reveal d1">
+        <p class="eyebrow" style="margin-bottom:18px">About</p>
+        <p>Franco's Marble is a turnkey general contractor. We take on the whole project, from the first walkthrough and planning to the final detail, so you have one team to call from beginning to end.</p>
+        <p>Whether it's a single room or a full renovation, we coordinate the schedule, the materials, and the work on site, and we keep you updated along the way.</p>
+      </div>
+      <div class="cta-row reveal d2">
+        <a class="btn btn-solid" href="#contact">Request a Quote</a>
+        <!-- TODO: replace [Phone] with the company phone number (digits only in the href, e.g. tel:+13105551234) -->
+        <a class="btn" href="tel:[Phone]">Call Us</a>
+      </div>
+    </section>
+
+    <!-- Contact: invite + contact lines on the left, simple form on the right -->
+    <section class="contact" id="contact">
+      <div class="contact-inner">
+        <div class="contact-left reveal">
+          <p class="eyebrow">Contact</p>
+          <p class="invite">Schedule a consultation with Angel and the team. Tell us about your project and where it's located, and we'll be in touch.</p>
+          <ul class="contact-lines">
+            <!-- TODO: replace placeholders with real details -->
+            <li><span class="k">Phone</span><a href="tel:[Phone]">[Phone]</a></li>
+            <li><span class="k">Email</span><a href="mailto:angelc@francosmarble.build">angelc@francosmarble.build</a></li>
+            <li><span class="k">Service Area</span>[City/Service Area]</li>
+            <li><span class="k">License</span>[License #]</li>
+          </ul>
+        </div>
+
+        <form id="request-form" class="reveal d1" novalidate>
+          <div class="group-label">Name</div>
+          <div class="name-row">
+            <div class="field">
+              <label class="sub-label" for="firstName">First Name <span class="req">(required)</span></label>
+              <input type="text" id="firstName" name="firstName" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label class="sub-label" for="lastName">Last Name <span class="req">(required)</span></label>
+              <input type="text" id="lastName" name="lastName" autocomplete="family-name" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email Address <span class="req">(required)</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="subject">Subject <span class="req">(required)</span></label>
+            <input type="text" id="subject" name="subject" required>
+          </div>
+          <div class="field">
+            <label for="location">Project ZIP or City <span class="opt">(optional)</span></label>
+            <input type="text" id="location" name="location" autocomplete="postal-code">
+          </div>
+          <div class="field">
+            <label for="message">Message <span class="req">(required)</span></label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="submit-row">
+            <button class="submit" type="submit">Submit</button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+    <!-- Services -->
+    <section class="services" id="services">
+      <p class="eyebrow reveal">Services</p>
+      <div class="svc-grid">
+        <div class="svc reveal"><h3>Kitchen Remodels</h3><p>Layouts, cabinets, countertops, and finishes.</p></div>
+        <div class="svc reveal d1"><h3>Bathroom Remodels</h3><p>Simple updates to full bath renovations.</p></div>
+        <div class="svc reveal d2"><h3>Additions</h3><p>More living space, planned and built to match your home.</p></div>
+        <div class="svc reveal d3"><h3>Flooring</h3><p>New floors and replacements throughout the home.</p></div>
+        <div class="svc reveal"><h3>Concrete &amp; Hardscape</h3><p>Patios, walkways, flatwork, and outdoor spaces.</p></div>
+        <div class="svc reveal d1"><h3>Painting</h3><p>Interior and exterior painting.</p></div>
+        <div class="svc reveal d2"><h3>Full Renovations</h3><p>Whole-home updates, coordinated from start to finish.</p></div>
+        <div class="svc reveal d3"><h3>Repairs &amp; Upgrades</h3><p>Smaller projects handled with the same care.</p></div>
+      </div>
+    </section>
+
+    <!-- Portfolio (items rendered from PORTFOLIO array below) -->
+    <section class="portfolio" id="portfolio">
+      <p class="eyebrow reveal">Portfolio</p>
+      <p class="section-note reveal">A look at the kinds of projects we take on.</p>
+      <div class="pf-grid" id="portfolio-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a class="backtop" href="#home">Back to Top</a>
+    <p>&copy; <span id="year">2026</span> Franco's Marble</p>
+  </footer>
+
+<script>
+/* Request-form alert backend. Paste the Apps Script web app URL (ends in /exec) between the quotes
+   after deploying apps-script/Code.gs (see apps-script/SETUP.md). While it is empty, the form
+   falls back to opening a prefilled email (mailto). */
+var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwwCUjcam4cyDV4252DsyheldPILm0zBOYCld99mkCJDCtilzJtGQDHqdb5st729uyn/exec';
+
+(function () {
+  'use strict';
+
+  /* ============================================================
+     PORTFOLIO ITEMS  —  edit this list to swap in Angel's photos.
+     - title: caption shown under the photo
+     - image: photo URL (or a local file like "images/kitchen.jpg")
+     Add or remove objects to change how many projects show.
+     ============================================================ */
+  var PORTFOLIO = [
+    { title: 'Full Kitchen Remodel',       image: 'https://images.unsplash.com/photo-1556912173-3bb406ef7e77?auto=format&fit=crop&w=1000&q=75' },
+    { title: 'Primary Bath Renovation',    image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=75' },
+    { title: 'Whole-Home Flooring',        image: 'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=1000&q=75' },
+    { title: 'Living Room Renovation',     image: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=75' },
+    { title: 'Room Addition',              image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=75' },
+    { title: 'Exterior Repaint',           image: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1000&q=75' },
+    { title: 'Backyard Patio & Hardscape', image: 'https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=1000&q=75' },
+    { title: 'Modern Bathroom Remodel',    image: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1000&q=75' }
+  ];
+
+  var grid = document.getElementById('portfolio-grid');
+  PORTFOLIO.forEach(function (item, i) {
+    var el = document.createElement('div');
+    el.className = 'pf-item reveal' + (i % 2 ? ' d1' : '');
+    var fig = document.createElement('figure');
+    var box = document.createElement('div');
+    box.className = 'pf-img';
+    var img = document.createElement('img');
+    img.src = item.image;
+    img.alt = item.title;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    var cap = document.createElement('figcaption');
+    cap.textContent = item.title;
+    box.appendChild(img);
+    fig.appendChild(box);
+    fig.appendChild(cap);
+    el.appendChild(fig);
+    grid.appendChild(el);
+  });
+
+  /* ---------- Header background on scroll ---------- */
+  var header = document.getElementById('header');
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Hamburger menu ---------- */
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.setAttribute('aria-hidden', String(!open));
+  }
+  burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  /* Smooth-scroll for in-page links; close menu when a link is tapped */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      var wasOpen = menu.classList.contains('open');
+      if (wasOpen) setMenu(false);
+      var go = function () {
+        var headerH = header.offsetHeight;
+      var top = id === 'home' ? 0 : target.getBoundingClientRect().top + window.scrollY - headerH - 8;
+        window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+        if (history.replaceState) history.replaceState(null, '', '#' + id);
+      };
+      // let the overlay start fading before gliding to the section
+      if (wasOpen && !reduceMotion) setTimeout(go, 220); else go();
+    });
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Request form ----------
+     Submit POSTs to WEB_APP_URL (Google Apps Script), which texts + emails Angel and logs the request.
+     The mailto below is only a fallback: used when WEB_APP_URL is empty or the request fails. */
+  var COMPANY_EMAIL = 'angelc@francosmarble.build';
+  var SEND_TIMEOUT_MS = 15000;
+  var SUCCESS_MSG = 'Thanks \u2014 Angel will get back to you shortly.';
+
+  var form = document.getElementById('request-form');
+  var status = document.getElementById('form-status');
+  var submitBtn = form.querySelector('.submit');
+  var sending = false;
+
+  function setStatus(msg, kind) {
+    status.textContent = msg;
+    status.className = 'form-status' + (kind ? ' ' + kind : '');
+  }
+
+  function openMailto(v) {
+    var subject = 'Project Request: ' + v.subject;
+    var body = [
+      'Name: ' + v.firstName + ' ' + v.lastName,
+      'Email: ' + v.email,
+      'Subject: ' + v.subject,
+      'Project ZIP or City: ' + (v.zipOrCity || 'Not provided'),
+      '',
+      'Message:',
+      v.message
+    ].join('\n');
+    window.location.href = 'mailto:' + COMPANY_EMAIL +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+  }
+
+  function sendToBackend(payload) {
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, SEND_TIMEOUT_MS);
+    // text/plain keeps this a "simple" request (no CORS preflight); Apps Script answers via a redirect.
+    return fetch(WEB_APP_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (res) {
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (j) {
+      if (!j || j.success !== true) throw new Error((j && j.error) || 'Not accepted');
+      return j;
+    }).catch(function (err) { clearTimeout(timer); throw err; });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    if (form.company.value) return; // honeypot
+
+    var required = ['firstName', 'lastName', 'email', 'subject', 'message'];
+    var missing = required.filter(function (n) { return !form[n].value.trim(); });
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim());
+    if (missing.length) {
+      setStatus('Please fill in all required fields.', 'error');
+      form[missing[0]].focus();
+      return;
+    }
+    if (!emailOk) {
+      setStatus('Please enter a valid email address.', 'error');
+      form.email.focus();
+      return;
+    }
+
+    var v = {
+      firstName: form.firstName.value.trim(),
+      lastName: form.lastName.value.trim(),
+      email: form.email.value.trim(),
+      subject: form.subject.value.trim(),
+      zipOrCity: form.location.value.trim(),
+      message: form.message.value.trim()
+    };
+
+    // No backend configured yet: open the visitor's email app instead.
+    if (!WEB_APP_URL) {
+      setStatus('Opening your email app to send your request\u2026');
+      openMailto(v);
+      return;
+    }
+
+    sending = true;
+    submitBtn.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    setStatus('Sending\u2026');
+    var payload = {
+      firstName: v.firstName, lastName: v.lastName, email: v.email, subject: v.subject,
+      zipOrCity: v.zipOrCity, message: v.message,
+      timestamp: new Date().toISOString(), source: window.location.href,
+      company: form.company.value
+    };
+    sendToBackend(payload).then(function () {
+      form.reset();
+      form.classList.add('sent');
+      setStatus(SUCCESS_MSG, 'success');
+    }).catch(function (err) {
+      try { console.info('Request form: sender failed, using email fallback.', err); } catch (x) {}
+      setStatus('We couldn\u2019t send that just now. Opening your email app instead\u2026', 'error');
+      openMailto(v);
+    }).then(function () {
+      sending = false;
+      submitBtn.disabled = false;
+      form.removeAttribute('aria-busy');
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
